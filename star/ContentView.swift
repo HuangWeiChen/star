@@ -19,6 +19,7 @@ final class GameModel {
     var gameDuration = 30
     var soundEnabled = true
     var records: [ScoreRecord] = []
+    private(set) var roundID = UUID()
 
     private let recordsKey = "starTapRecords"
 
@@ -30,6 +31,7 @@ final class GameModel {
         score = 0
         timeRemaining = gameDuration
         isGameOver = false
+        roundID = UUID()
         moveTarget()
     }
 
@@ -238,7 +240,7 @@ struct GameView: View {
                     .padding(.bottom)
             }
         }
-        .task {
+        .task(id: game.roundID) {
             while !Task.isCancelled && !game.isGameOver {
                 try? await Task.sleep(for: .seconds(1))
                 guard !Task.isCancelled else { return }
